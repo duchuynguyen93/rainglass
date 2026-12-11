@@ -1,4 +1,4 @@
-//! Giải mã file âm thanh thành mono f32 bằng symphonia (cùng bộ codec với aurum-audio).
+//! Giải mã file âm thanh thành mono f32 bằng symphonia (cùng bộ codec với rainglass-audio).
 
 use std::fs::File;
 use std::path::Path;
@@ -55,7 +55,7 @@ pub fn decode_mono(path: &Path) -> Result<(Vec<f32>, u32), Error> {
                         .map(|f| f.iter().sum::<f32>() / ch as f32),
                 );
             }
-            // Gói hỏng: bỏ qua như aurum-audio.
+            // Gói hỏng: bỏ qua như rainglass-audio.
             Err(SymError::DecodeError(_)) => {}
             Err(e) => return Err(e.into()),
         }

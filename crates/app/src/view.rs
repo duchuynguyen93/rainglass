@@ -59,8 +59,8 @@ pub struct Pond {
     /// `RAINGLASS_STATS=1` in số đo mỗi 0,5 s ra log.
     synth_cursor: Option<Instant>,
     log_stats: bool,
-    /// Chứng minh phụ thuộc aurum-audio (cờ `--audio-probe`); chưa phát nhạc ở P0.
-    _audio: Option<Box<dyn aurum_audio::AudioEngine>>,
+    /// Chứng minh phụ thuộc rainglass-audio (cờ `--audio-probe`); chưa phát nhạc ở P0.
+    _audio: Option<Box<dyn rainglass_audio::AudioEngine>>,
 }
 
 fn new_water(sim_idx: usize) -> Water {
@@ -75,7 +75,7 @@ fn new_water(sim_idx: usize) -> Water {
 }
 
 impl Pond {
-    pub fn new(audio: Option<Box<dyn aurum_audio::AudioEngine>>, cx: &mut Context<Self>) -> Self {
+    pub fn new(audio: Option<Box<dyn rainglass_audio::AudioEngine>>, cx: &mut Context<Self>) -> Self {
         let bg = pond::window_rgba(BG_IMAGE.0, BG_IMAGE.1);
         let mut bgra = bg.data;
         for px in bgra.as_chunks_mut::<4>().0 {

@@ -4,13 +4,13 @@ mod frame;
 mod pond;
 mod view;
 
-use aurum_audio::{AudioEngine, NullEngine};
+use rainglass_audio::{AudioEngine, NullEngine};
 use gpui_kit::*;
 
 fn main() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    // Cờ `--audio-probe`: dựng engine qua trait của aurum-audio (NullEngine, không mở thiết bị âm
+    // Cờ `--audio-probe`: dựng engine qua trait của rainglass-audio (NullEngine, không mở thiết bị âm
     // thanh) để chứng minh phụ thuộc qua path chạy được. P1 thay bằng CpalEngine.
     let audio: Option<Box<dyn AudioEngine>> =
         std::env::args().any(|a| a == "--audio-probe").then(|| {

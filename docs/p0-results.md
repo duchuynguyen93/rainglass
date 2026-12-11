@@ -1,6 +1,6 @@
 # P0 — kết quả đo (2026-12-11, MacBook M1 Pro, máy đang tải nặng: load average 42–60 do phiên khác build)
 
-Chạy: `RAINGLASS_STATS=1 RAINGLASS_SYNTH_CURSOR=1 ../aurum/target/release/rainglass` (con trỏ ảo Lissajous + mưa 120 BPM),
+Chạy: `RAINGLASS_STATS=1 RAINGLASS_SYNTH_CURSOR=1 target/release/rainglass` (con trỏ ảo Lissajous + mưa 120 BPM),
 thẻ 960×600 logic trên màn Retina 2x (render full device px = 1920×1200).
 
 | Tiêu chí cổng P0 | Kết quả |
