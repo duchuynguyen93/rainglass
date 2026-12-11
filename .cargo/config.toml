@@ -1,0 +1,4 @@
+[build]
+# Dùng chung target với Aurum: khỏi build lại gpui, đỡ tốn đĩa.
+target-dir = "../aurum/target"
+incremental = true

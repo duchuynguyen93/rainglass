@@ -1,0 +1,14 @@
+[package]
+name = "beats"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Cùng bản và bộ codec với aurum-audio.
+symphonia = { version = "0.6", features = ["mp3", "aac", "isomp4", "alac", "flac", "vorbis", "ogg", "pcm", "wav", "aiff"] }
+realfft = "3.5"
+thiserror = "2"
+
+[dev-dependencies]
+hound = "3.5"
