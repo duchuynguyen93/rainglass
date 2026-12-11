@@ -1,14 +1,25 @@
 //! Rainglass P0: cửa sổ spike đo hiệu năng mặt kính nước. Chưa phát nhạc.
+// Bản release Windows là GUI exe: không hiện cửa sổ console.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod frame;
 mod pond;
+mod statslog;
 mod view;
 
 use rainglass_audio::{AudioEngine, NullEngine};
 use gpui_kit::*;
 
 fn main() {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
+    let mut logger =
+        env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info"));
+    // Đo hiệu năng: ghi log ra file (GUI exe không có console để xem).
+    if statslog::enabled()
+        && let Some(file) = statslog::open_log()
+    {
+        logger.target(env_logger::Target::Pipe(file));
+    }
+    logger.init();
 
     // Cờ `--audio-probe`: dựng engine qua trait của rainglass-audio (NullEngine, không mở thiết bị âm
     // thanh) để chứng minh phụ thuộc qua path chạy được. P1 thay bằng CpalEngine.

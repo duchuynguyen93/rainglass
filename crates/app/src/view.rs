@@ -56,7 +56,7 @@ pub struct Pond {
     last_tick: Option<Instant>,
     stats: Stats,
     /// Đo đạc (chỉ để kiểm cổng P0): `RAINGLASS_SYNTH_CURSOR=1` cho con trỏ ảo chạy vòng trong thẻ,
-    /// `RAINGLASS_STATS=1` in số đo mỗi 0,5 s ra log.
+    /// `--stats` hoặc `RAINGLASS_STATS=1` in số đo mỗi 0,5 s ra log.
     synth_cursor: Option<Instant>,
     log_stats: bool,
     /// Chứng minh phụ thuộc rainglass-audio (cờ `--audio-probe`); chưa phát nhạc ở P0.
@@ -100,7 +100,7 @@ impl Pond {
             last_tick: None,
             stats: Stats::default(),
             synth_cursor: std::env::var_os("RAINGLASS_SYNTH_CURSOR").map(|_| Instant::now()),
-            log_stats: std::env::var_os("RAINGLASS_STATS").is_some(),
+            log_stats: crate::statslog::enabled(),
             _audio: audio,
         }
     }
