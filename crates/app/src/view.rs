@@ -55,6 +55,10 @@ pub struct Pond {
     rng: u32,
     last_tick: Option<Instant>,
     stats: Stats,
+    /// Đo đạc (chỉ để kiểm cổng P0): `RAINGLASS_SYNTH_CURSOR=1` cho con trỏ ảo chạy vòng trong thẻ,
+    /// `RAINGLASS_STATS=1` in số đo mỗi 0,5 s ra log.
+    synth_cursor: Option<Instant>,
+    log_stats: bool,
     /// Chứng minh phụ thuộc aurum-audio (cờ `--audio-probe`); chưa phát nhạc ở P0.
     _audio: Option<Box<dyn aurum_audio::AudioEngine>>,
 }
@@ -95,6 +99,8 @@ impl Pond {
             rng: 0x2545_F491,
             last_tick: None,
             stats: Stats::default(),
+            synth_cursor: std::env::var_os("RAINGLASS_SYNTH_CURSOR").map(|_| Instant::now()),
+            log_stats: std::env::var_os("RAINGLASS_STATS").is_some(),
             _audio: audio,
         }
     }
@@ -136,6 +142,15 @@ impl Pond {
             .min(0.05);
         self.last_tick = Some(now);
         let mut poked = false;
+
+        // Con trỏ ảo (đo đạc): quỹ đạo Lissajous trong thẻ, đi qua cả cột tối lẫn phần trong.
+        if let Some(t0) = self.synth_cursor {
+            let t = (now - t0).as_secs_f32();
+            self.pending_move = Some((
+                CARD.0 * (0.5 + 0.38 * (t * 0.9).sin()),
+                CARD.1 * (0.5 + 0.36 * (t * 1.3).sin()),
+            ));
+        }
 
         // Con trỏ: nhiều WM_MOUSEMOVE trong một khung gộp thành một vệt từ vị trí cũ tới mới nhất.
         if let Some(p) = self.pending_move.take() {
@@ -235,6 +250,13 @@ impl Pond {
             s.fps = s.frames as f32 / (t3 - since).as_secs_f32();
             s.frames = 0;
             s.since = Some(t3);
+            if self.log_stats {
+                let slot = self.slot.borrow();
+                log::info!(
+                    "stats fps={:.1} frame_ms={:.2} sim_ms={:.2} render_ms={:.2} upload_ms={:.2} live={} created={} dropped={} scale_idx={}",
+                    s.fps, s.frame_ms, s.sim_ms, s.render_ms, slot.upload_ms, slot.live, slot.created, slot.dropped, self.scale_idx
+                );
+            }
         }
         window.request_animation_frame();
     }
